@@ -1,0 +1,31 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+.vs/
+
+## IDE
+.idea/
+*.DotSettings.user
+
+## NuGet
+packages/
+*.nupkg
+
+## 빌드 결과
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+## 민감 정보 — 절대 커밋 금지
+**/appsettings.json
+**/appsettings.*.json
+*.json.bak
+service-account*.json
+google-services.json
+
+## 출력 디렉터리
+output/

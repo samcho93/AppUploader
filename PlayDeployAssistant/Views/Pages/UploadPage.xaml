@@ -1,0 +1,72 @@
+<Page x:Class="PlayDeployAssistant.Views.Pages.UploadPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:converters="clr-namespace:PlayDeployAssistant.Converters"
+      Title="Upload">
+
+    <Page.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="6. Upload" Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Text="APK와 스토어 리스팅을 Google Play Store에 업로드합니다."
+                       Style="{StaticResource StatusMessageStyle}" Margin="0,0,0,24"/>
+
+            <materialDesign:Card Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="업로드 설정" Style="{StaticResource SectionTitleStyle}"/>
+
+                    <DockPanel Margin="0,8,0,12">
+                        <Button DockPanel.Dock="Right" Content="찾아보기"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Click="BrowseApk_Click" Margin="8,0,0,0"/>
+                        <TextBox Text="{Binding ApkPath, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="APK/AAB 파일 경로"/>
+                    </DockPanel>
+
+                    <ComboBox ItemsSource="{Binding AvailableTracks}"
+                              SelectedItem="{Binding SelectedTrack}"
+                              materialDesign:HintAssist.Hint="배포 트랙"
+                              Margin="0,0,0,12"/>
+
+                    <ComboBox Text="{Binding Language}" IsEditable="True"
+                              materialDesign:HintAssist.Hint="리스팅 언어">
+                        <ComboBoxItem Content="ko-KR"/>
+                        <ComboBoxItem Content="en-US"/>
+                        <ComboBoxItem Content="ja-JP"/>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button Content="Play Store 업로드" Command="{Binding UploadCommand}"
+                        Style="{StaticResource MaterialDesignRaisedButton}"/>
+                <ProgressBar IsIndeterminate="True" Width="24" Height="24"
+                             Style="{StaticResource MaterialDesignCircularProgressBar}"
+                             Visibility="{Binding IsUploading, Converter={StaticResource BoolToVis}}"
+                             Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <!-- 업로드 안내 -->
+            <materialDesign:Card Padding="16">
+                <StackPanel>
+                    <TextBlock Text="업로드 전 확인사항" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="Gray" LineHeight="22">
+                        <Run Text="1. Settings에서 서비스 계정 JSON 키 파일을 설정했는지 확인하세요."/>
+                        <LineBreak/>
+                        <Run Text="2. Play Console에서 서비스 계정에 '릴리즈 관리자' 이상 권한을 부여하세요."/>
+                        <LineBreak/>
+                        <Run Text="3. 첫 APK는 Play Console에서 수동 업로드가 필요합니다."/>
+                        <LineBreak/>
+                        <Run Text="4. 패키지 이름이 Settings에 올바르게 설정되어 있는지 확인하세요."/>
+                    </TextBlock>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusMessageStyle}"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

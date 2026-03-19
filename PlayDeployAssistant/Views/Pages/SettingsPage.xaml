@@ -1,0 +1,87 @@
+<Page x:Class="PlayDeployAssistant.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Settings">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="Settings" Style="{StaticResource PageTitleStyle}"/>
+
+            <!-- 일반 설정 -->
+            <materialDesign:Card Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="일반 설정" Style="{StaticResource SectionTitleStyle}"/>
+
+                    <DockPanel Margin="0,8,0,12">
+                        <Button DockPanel.Dock="Right" Content="찾아보기"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Click="BrowseOutputDir_Click" Margin="8,0,0,0"/>
+                        <TextBox Text="{Binding OutputBaseDir, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="출력 기본 디렉터리"/>
+                    </DockPanel>
+
+                    <ComboBox Text="{Binding Language}" IsEditable="True"
+                              materialDesign:HintAssist.Hint="기본 언어">
+                        <ComboBoxItem Content="ko"/>
+                        <ComboBoxItem Content="en"/>
+                        <ComboBoxItem Content="ja"/>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Claude API 설정 -->
+            <materialDesign:Card Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Claude API 설정" Style="{StaticResource SectionTitleStyle}"/>
+
+                    <PasswordBox materialDesign:HintAssist.Hint="API Key"
+                                 materialDesign:PasswordBoxAssist.Password="{Binding ClaudeApiKey, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                                 Margin="0,8,0,12"/>
+
+                    <ComboBox Text="{Binding ClaudeModel}" IsEditable="True"
+                              materialDesign:HintAssist.Hint="모델" Margin="0,0,0,12">
+                        <ComboBoxItem Content="claude-opus-4-5-20251101"/>
+                        <ComboBoxItem Content="claude-sonnet-4-5-20241022"/>
+                    </ComboBox>
+
+                    <TextBox Text="{Binding MaxTokens, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="Max Tokens"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <!-- Play Store 설정 -->
+            <materialDesign:Card Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Play Store 설정" Style="{StaticResource SectionTitleStyle}"/>
+
+                    <DockPanel Margin="0,8,0,12">
+                        <Button DockPanel.Dock="Right" Content="찾아보기"
+                                Style="{StaticResource MaterialDesignOutlinedButton}"
+                                Click="BrowseServiceAccount_Click" Margin="8,0,0,0"/>
+                        <TextBox Text="{Binding ServiceAccountJsonPath, UpdateSourceTrigger=PropertyChanged}"
+                                 materialDesign:HintAssist.Hint="서비스 계정 JSON 키 파일"/>
+                    </DockPanel>
+
+                    <TextBox Text="{Binding PackageName, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="패키지 이름 (com.example.app)"
+                             Margin="0,0,0,12"/>
+
+                    <ComboBox Text="{Binding DefaultTrack}" IsEditable="True"
+                              materialDesign:HintAssist.Hint="기본 배포 트랙">
+                        <ComboBoxItem Content="internal"/>
+                        <ComboBoxItem Content="alpha"/>
+                        <ComboBoxItem Content="beta"/>
+                        <ComboBoxItem Content="production"/>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <Button Content="설정 저장" Command="{Binding SaveCommand}"
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    HorizontalAlignment="Left"/>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusMessageStyle}"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

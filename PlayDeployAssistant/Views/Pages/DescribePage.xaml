@@ -1,0 +1,75 @@
+<Page x:Class="PlayDeployAssistant.Views.Pages.DescribePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:converters="clr-namespace:PlayDeployAssistant.Converters"
+      Title="Describe">
+
+    <Page.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+            <TextBlock Text="3. Describe" Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Text="Claude AI가 스크린샷을 분석하여 Play Store 리스팅 텍스트를 생성합니다."
+                       Style="{StaticResource StatusMessageStyle}" Margin="0,0,0,24"/>
+
+            <!-- 입력 -->
+            <materialDesign:Card Padding="16" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="앱 정보" Style="{StaticResource SectionTitleStyle}"/>
+                    <TextBox Text="{Binding AppName, UpdateSourceTrigger=PropertyChanged}"
+                             materialDesign:HintAssist.Hint="앱 이름"
+                             Margin="0,0,0,12"/>
+                    <ComboBox Text="{Binding Language}" IsEditable="True"
+                              materialDesign:HintAssist.Hint="언어">
+                        <ComboBoxItem Content="ko"/>
+                        <ComboBoxItem Content="en"/>
+                        <ComboBoxItem Content="ja"/>
+                    </ComboBox>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button Content="AI 분석 시작" Command="{Binding AnalyzeCommand}"
+                        Style="{StaticResource MaterialDesignRaisedButton}" Margin="0,0,8,0"/>
+                <Button Content="결과 저장" Command="{Binding SaveListingCommand}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"/>
+                <ProgressBar IsIndeterminate="True" Width="24" Height="24"
+                             Style="{StaticResource MaterialDesignCircularProgressBar}"
+                             Visibility="{Binding IsAnalyzing, Converter={StaticResource BoolToVis}}"
+                             Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <!-- 결과 -->
+            <materialDesign:Card Padding="16">
+                <StackPanel>
+                    <TextBlock Text="생성 결과" Style="{StaticResource SectionTitleStyle}"/>
+
+                    <TextBlock Text="단문 설명 (80자)" FontSize="12" Foreground="Gray" Margin="0,8,0,4"/>
+                    <TextBox Text="{Binding ShortDescription, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="False" TextWrapping="Wrap"/>
+
+                    <TextBlock Text="장문 설명 (4000자)" FontSize="12" Foreground="Gray" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding FullDescription, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="True" TextWrapping="Wrap"
+                             MinHeight="150" MaxHeight="300"
+                             VerticalScrollBarVisibility="Auto"/>
+
+                    <TextBlock Text="업데이트 내용 (500자)" FontSize="12" Foreground="Gray" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding WhatsNew, UpdateSourceTrigger=PropertyChanged}"
+                             AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60"/>
+
+                    <TextBlock Text="카테고리" FontSize="12" Foreground="Gray" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <TextBlock Text="키워드" FontSize="12" Foreground="Gray" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding Keywords, UpdateSourceTrigger=PropertyChanged}"/>
+                </StackPanel>
+            </materialDesign:Card>
+
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusMessageStyle}"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

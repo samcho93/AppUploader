@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>PlayDeployAssistant</RootNamespace>
+    <AssemblyName>PlayDeployAssistant</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+
+    <!-- UI -->
+    <PackageReference Include="MaterialDesignThemes" Version="5.*" />
+
+    <!-- HTTP / JSON -->
+    <PackageReference Include="System.Net.Http.Json" Version="8.*" />
+
+    <!-- 이미지 처리 -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.*" />
+
+    <!-- Word 문서 생성 -->
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.*" />
+
+    <!-- Google Play Developer API -->
+    <PackageReference Include="Google.Apis.AndroidPublisher.v3" Version="1.*" />
+
+    <!-- 설정 -->
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.*" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="8.*" />
+
+    <!-- 다이얼로그 -->
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

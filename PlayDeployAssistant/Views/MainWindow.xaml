@@ -1,0 +1,124 @@
+<Window x:Class="PlayDeployAssistant.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Play Deploy Assistant"
+        Width="1200" Height="800"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource MaterialDesignWindow}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 좌측 네비게이션 패널 -->
+        <Border Grid.Column="0" Background="{DynamicResource MaterialDesign.Brush.Primary}">
+            <DockPanel>
+                <!-- 앱 타이틀 -->
+                <StackPanel DockPanel.Dock="Top" Margin="16,24,16,16">
+                    <TextBlock Text="Play Deploy"
+                               FontSize="22" FontWeight="Bold"
+                               Foreground="White"/>
+                    <TextBlock Text="Assistant"
+                               FontSize="14" Foreground="#B0BEC5" Margin="0,2,0,0"/>
+                    <Separator Margin="0,16,0,0" Background="#42A5F5"/>
+                </StackPanel>
+
+                <!-- 네비게이션 메뉴 -->
+                <ListBox x:Name="NavMenu"
+                         DockPanel.Dock="Top"
+                         SelectionChanged="NavMenu_SelectionChanged"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Margin="8,0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="FontSize" Value="14"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="Margin" Value="0,2"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="Bd" Padding="{TemplateBinding Padding}"
+                                                CornerRadius="6" Background="Transparent">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#1565C0"/>
+                                            </Trigger>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bd" Property="Background" Value="#1976D2"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+
+                    <ListBoxItem Tag="Dashboard">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="ViewDashboard" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Dashboard"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Build">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Hammer" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="1. Build"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Capture">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Camera" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="2. Capture"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Describe">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="TextBox" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="3. Describe"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Manual">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="BookOpen" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="4. Manual"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="AdMob">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Advertisements" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="5. AdMob"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Upload">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Upload" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="6. Upload"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                    <ListBoxItem Tag="Settings">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon Kind="Cog" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Settings"/>
+                        </StackPanel>
+                    </ListBoxItem>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
+        <!-- 우측 콘텐츠 영역 -->
+        <Border Grid.Column="1" Background="{DynamicResource MaterialDesign.Brush.Background}">
+            <Frame x:Name="ContentFrame"
+                   NavigationUIVisibility="Hidden"
+                   Margin="0"/>
+        </Border>
+    </Grid>
+</Window>
