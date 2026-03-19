@@ -34,6 +34,7 @@ public partial class App : Application
         services.AddTransient<AdMobPage>();
         services.AddTransient<UploadPage>();
         services.AddTransient<SettingsPage>();
+        services.AddTransient<HelpPage>();
         services.AddTransient<KeystoreDialog>();
 
         // Logging

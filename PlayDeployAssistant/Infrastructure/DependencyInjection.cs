@@ -48,6 +48,7 @@ public static class DependencyInjection
         services.AddTransient<AdMobViewModel>();
         services.AddTransient<UploadViewModel>();
         services.AddTransient<SettingsViewModel>();
+        services.AddTransient<HelpViewModel>();
         services.AddTransient<KeystoreDialogViewModel>();
 
         return services;

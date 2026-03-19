@@ -35,6 +35,7 @@ public partial class MainWindow : Window
             "AdMob" => _services.GetRequiredService<AdMobPage>(),
             "Upload" => _services.GetRequiredService<UploadPage>(),
             "Settings" => _services.GetRequiredService<SettingsPage>(),
+            "Help" => _services.GetRequiredService<HelpPage>(),
             _ => null
         };
 
